@@ -24,11 +24,8 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
   private animationFrameId: any;
   private renderers: THREE.WebGLRenderer[] = [];
   private isBrowser: boolean;
+  private scrollCardRafId: any;
 
-  // Track lights for real-time theme adjustment
-  private heroPointLights: THREE.PointLight[] = [];
-  private heroAmbientLight: THREE.AmbientLight | null = null;
-  private heroSolidMat: THREE.MeshStandardMaterial | null = null;
 
   constructor(
     private ngZone: NgZone,
@@ -55,7 +52,7 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
 
     // Use NgZone.runOutsideAngular for high-performance canvas loops
     this.ngZone.runOutsideAngular(() => {
-      this.initHeroScene();
+      this.initScrollCard();
       this.initCard1Scene();
       this.initCard2Scene();
       this.initCard3Scene();
@@ -68,6 +65,9 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
   ngOnDestroy() {
     if (this.animationFrameId) {
       cancelAnimationFrame(this.animationFrameId);
+    }
+    if (this.scrollCardRafId) {
+      cancelAnimationFrame(this.scrollCardRafId);
     }
     // Clean up WebGL contexts to prevent leaks
     this.renderers.forEach(renderer => {
@@ -172,173 +172,115 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
   }
 
   /* Three.js Colors Adjuster */
-  private adjustThreeColors(isDark: boolean) {
-    // Hero object material change
-    if (this.heroSolidMat) {
-      this.heroSolidMat.color.setHex(isDark ? 0x3d0f1e : 0x8f4858);
-      this.heroSolidMat.roughness = isDark ? 0.55 : 0.2;
-    }
-    // Hero Ambient lighting change
-    if (this.heroAmbientLight) {
-      this.heroAmbientLight.color.setHex(isDark ? 0x1a0a20 : 0xfcf8ec);
-      this.heroAmbientLight.intensity = isDark ? 2 : 1.5;
-    }
-    // Hero Point lighting change
-    if (this.heroPointLights.length >= 3) {
-      this.heroPointLights[0].intensity = isDark ? 5 : 3.5;
-      this.heroPointLights[1].intensity = isDark ? 2.5 : 1.5;
-      this.heroPointLights[2].intensity = isDark ? 1.5 : 1.0;
-    }
+  private adjustThreeColors(_isDark: boolean) {
+    // Hero canvas removed — no Three.js lights to adjust
   }
 
-  /* HERO SCENE */
-  private initHeroScene() {
-    const canvas = document.getElementById('hero-canvas') as HTMLCanvasElement;
-    if (!canvas) return;
+  /* SCROLL-DRIVEN FLIP CARD
+   *
+   * Strategy:
+   *  - The fixed #scroll-card travels from the hero-right column → portrait-wrap in about.
+   *  - Progress is computed from window.scrollY relative to the hero section top and about section top.
+   *  - At progress 0  : card sits inside hero-right (small, portrait card)
+   *  - At progress 0.5: card is mid-flip (rotateY 90°, halfway across screen)
+   *  - At progress 1  : card fills portrait-wrap in about section (full size, back face visible)
+   *  - The static #flip-card-hero in hero-right is hidden once the floating card is ready.
+   *  - The portrait-inner in about-section is hidden while the floating card covers it.
+   */
+  private initScrollCard() {
+    const floatingCard = document.getElementById('scroll-card') as HTMLElement;
+    const cardInner = document.getElementById('scroll-card-inner') as HTMLElement;
+    const heroRight = document.getElementById('hero-right') as HTMLElement;
+    const heroCardStatic = document.getElementById('flip-card-hero') as HTMLElement;
+    const portraitWrap = document.getElementById('portrait-wrap') as HTMLElement;
+    const portraitInner = document.getElementById('portrait-inner') as HTMLElement;
 
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    this.renderers.push(renderer);
+    if (!floatingCard || !cardInner || !heroRight || !portraitWrap) return;
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 100);
-    camera.position.set(0, 0, 4.2);
+    const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+    const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
+    const ease = (t: number) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-    const resize = () => {
-      const parent = canvas.parentElement;
-      if (!parent) return;
-      const w = parent.clientWidth;
-      const h = parent.clientHeight;
-      renderer.setSize(w, h);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
+    const update = () => {
+      this.scrollCardRafId = requestAnimationFrame(update);
+
+      // Get live positions every frame (handles resize)
+      const heroRect = heroRight.getBoundingClientRect();
+      const aboutRect = portraitWrap.getBoundingClientRect();
+
+      // --- PROGRESS ---
+      // 0 = card is in hero (hero-right fully visible in viewport)
+      // 1 = card is in about (portrait-wrap fully scrolled into view)
+      //
+      // We use the position of the HERO-RIGHT bottom edge:
+      //   when heroRect.bottom >= viewport bottom → progress 0
+      //   when aboutRect.top  <= viewport center  → progress 1
+      const vh = window.innerHeight;
+
+      // Start: when hero-right bottom leaves the bottom of the viewport
+      // End:   when portrait-wrap center reaches the center of the viewport
+      const startTrigger = heroRect.bottom;          // approaches 0 as we scroll
+      const endTrigger   = aboutRect.top + aboutRect.height / 2 - vh / 2; // approaches 0
+
+      // Raw progress: goes from 0 (hero visible) to 1 (about centered)
+      // startTrigger decreases as we scroll; endTrigger decreases faster
+      let rawProgress: number;
+      if (startTrigger > vh) {
+        rawProgress = 0;   // haven't started scrolling yet
+      } else if (endTrigger <= 0) {
+        rawProgress = 1;   // about section is centered
+      } else {
+        // how far past the hero have we scrolled?
+        const scrolledPast = vh - startTrigger;           // 0 → some positive value
+        const totalDistance = (vh - (heroRect.bottom - (vh - startTrigger))) + Math.abs(endTrigger);
+        rawProgress = scrolledPast / (scrolledPast + Math.abs(endTrigger));
+      }
+
+      const progress = clamp(rawProgress, 0, 1);
+      const eased = ease(progress);
+
+      // --- SIZES ---
+      // From: hero-right rect  (small, portrait proportions)
+      // To:   portrait-wrap rect (full about-column size)
+      const fw = lerp(heroRect.width,  aboutRect.width,  eased);
+      const fh = lerp(heroRect.height, aboutRect.height, eased);
+
+      // --- POSITION (top-left corner) ---
+      const fl = lerp(heroRect.left, aboutRect.left, eased);
+      const ft = lerp(heroRect.top,  aboutRect.top,  eased);
+
+      // --- ROTATION (flip) ---
+      const rotY = eased * 180;
+
+      // Apply
+      floatingCard.style.left   = fl + 'px';
+      floatingCard.style.top    = ft + 'px';
+      floatingCard.style.width  = fw + 'px';
+      floatingCard.style.height = fh + 'px';
+      cardInner.style.transform = `rotateY(${rotY}deg)`;
+
+      // Show the floating card once we begin scrolling
+      if (progress > 0.01) {
+        floatingCard.classList.add('ready');
+        if (heroCardStatic) heroCardStatic.style.opacity = '0';    // hide static hero card
+        if (portraitInner)  portraitInner.style.opacity  = '0';   // hide about portrait
+      } else {
+        floatingCard.classList.remove('ready');
+        if (heroCardStatic) heroCardStatic.style.opacity = '1';
+        if (portraitInner)  portraitInner.style.opacity  = '1';
+      }
+
+      // At the end: show portrait-inner, hide floating card
+      if (progress >= 0.99) {
+        floatingCard.style.opacity = '0';
+        if (portraitInner) portraitInner.style.opacity = '1';
+      } else {
+        floatingCard.style.opacity = '';
+      }
     };
-    resize();
-    window.addEventListener('resize', resize);
 
-    // Displaced sphere = organic cottagecore rose seed form
-    const geo = new THREE.IcosahedronGeometry(1.15, 5);
-    const pos = geo.attributes['position'];
-    for (let i = 0; i < pos.count; i++) {
-      const x = pos.getX(i);
-      const y = pos.getY(i);
-      const z = pos.getZ(i);
-      const d = Math.sin(x * 4.2 + 1) * Math.cos(y * 3.8) * Math.sin(z * 4.5 + 0.5) * 0.28
-              + Math.sin(x * 8) * Math.cos(z * 7) * 0.06;
-      pos.setXYZ(i, x * (1 + d), y * (1 + d), z * (1 + d));
-    }
-    geo.computeVertexNormals();
-
-    this.heroSolidMat = new THREE.MeshStandardMaterial({
-      color: 0x3d0f1e,
-      roughness: 0.55,
-      metalness: 0.35
-    });
-    const mainMesh = new THREE.Mesh(geo, this.heroSolidMat);
-    scene.add(mainMesh);
-
-    // Wireframe structure
-    const wireMat = new THREE.MeshBasicMaterial({
-      color: 0xc4506a,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.1
-    });
-    const wireMesh = new THREE.Mesh(geo, wireMat);
-    scene.add(wireMesh);
-
-    // Inner core
-    const coreMat = new THREE.MeshBasicMaterial({
-      color: 0x8b1a2e,
-      transparent: true,
-      opacity: 0.28
-    });
-    const core = new THREE.Mesh(new THREE.SphereGeometry(0.55, 32, 32), coreMat);
-    scene.add(core);
-
-    // Orbiting dust cloud particles
-    const orbG = new THREE.Group();
-    scene.add(orbG);
-    for (let i = 0; i < 80; i++) {
-      const phi = Math.acos(2 * Math.random() - 1);
-      const theta = Math.random() * Math.PI * 2;
-      const r = 1.55 + Math.random() * 0.9;
-      const pm = new THREE.MeshBasicMaterial({
-        color: Math.random() > 0.45 ? 0xc4506a : (Math.random() > 0.5 ? 0x7a9e7e : 0xb8965a),
-        transparent: true,
-        opacity: 0.15 + Math.random() * 0.55
-      });
-      const p = new THREE.Mesh(new THREE.SphereGeometry(0.012 + Math.random() * 0.01, 6, 6), pm);
-      p.position.set(r * Math.sin(phi) * Math.cos(theta), r * Math.sin(phi) * Math.sin(theta), r * Math.cos(phi));
-      orbG.add(p);
-    }
-
-    // Orbiting torus ring
-    const ringGeo = new THREE.TorusGeometry(1.7, 0.008, 8, 120);
-    const ringMat = new THREE.MeshBasicMaterial({
-      color: 0xc4506a,
-      transparent: true,
-      opacity: 0.18
-    });
-    const ring = new THREE.Mesh(ringGeo, ringMat);
-    ring.rotation.x = Math.PI / 2.4;
-    scene.add(ring);
-
-    // Ambient & Point Lighting
-    this.heroAmbientLight = new THREE.AmbientLight(0x1a0a20, 2);
-    scene.add(this.heroAmbientLight);
-
-    const pl1 = new THREE.PointLight(0xc4506a, 5, 9);
-    pl1.position.set(2.2, 1.8, 2);
-    scene.add(pl1);
-    this.heroPointLights.push(pl1);
-
-    const pl2 = new THREE.PointLight(0x7a9e7e, 2.5, 7);
-    pl2.position.set(-2.5, -1.2, 1.5);
-    scene.add(pl2);
-    this.heroPointLights.push(pl2);
-
-    const pl3 = new THREE.PointLight(0xb8965a, 1.5, 6);
-    pl3.position.set(0, 3, -1);
-    scene.add(pl3);
-    this.heroPointLights.push(pl3);
-
-    let hx = 0, hy = 0, t = 0;
-    const parentEl = canvas.parentElement;
-    if (parentEl) {
-      parentEl.addEventListener('mousemove', (e) => {
-        const b = canvas.getBoundingClientRect();
-        hx = ((e.clientX - b.left) / b.width - 0.5) * 2;
-        hy = ((e.clientY - b.top) / b.height - 0.5) * 2;
-      });
-    }
-
-    const tick = () => {
-      this.animationFrameId = requestAnimationFrame(tick);
-      t += 0.007;
-
-      mainMesh.rotation.y += 0.0038;
-      mainMesh.rotation.x += 0.0018;
-      wireMesh.rotation.copy(mainMesh.rotation);
-
-      orbG.rotation.y += 0.0025;
-      orbG.rotation.x += hy * 0.015;
-      orbG.rotation.z += hx * 0.01;
-
-      ring.rotation.z += 0.002;
-
-      pl1.position.x = Math.sin(t) * 2.8;
-      pl1.position.y = Math.cos(t * 0.65) * 2.2;
-
-      const s = 1 + Math.sin(t * 1.4) * 0.018;
-      mainMesh.scale.setScalar(s);
-      wireMesh.scale.setScalar(s);
-
-      coreMat.opacity = 0.2 + Math.sin(t * 2) * 0.1;
-
-      renderer.render(scene, camera);
-    };
-    tick();
+    // Two rAF calls to let Angular finish rendering layout
+    requestAnimationFrame(() => requestAnimationFrame(update));
   }
 
   /* CARD 1: Virtual Art Gallery (Floating Portals) */

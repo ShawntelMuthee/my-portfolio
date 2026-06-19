@@ -914,3 +914,219 @@ footer {
     padding: 2rem 5vw;
   }
 }
+
+/* ─── SCROLL CARD ANCHORS ─────────────────────────── */
+.hero-card-anchor {
+  width: 260px;
+  height: 340px;
+  margin-left: auto; /* align right within hero */
+  /* keep space for card */
+}
+
+.about-card-anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 340px;
+}
+
+/* ─── SCROLL-DRIVEN FLIP CARD ─────────────────────── */
+.scroll-card {
+  position: fixed;
+  z-index: 150;
+  pointer-events: none;
+  /* initial position/size set by JS */
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  /* hidden until JS positions it */
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.scroll-card.ready {
+  opacity: 1;
+}
+
+.scroll-card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  /* rotateY driven by JS via inline style */
+}
+
+.scroll-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+/* ── FRONT FACE ── */
+.scroll-card-front {
+  background:
+    radial-gradient(ellipse at 30% 60%, rgba(139, 45, 61, 0.55) 0%, transparent 55%),
+    radial-gradient(ellipse at 75% 20%, rgba(61, 84, 66, 0.35) 0%, transparent 50%),
+    radial-gradient(ellipse at 55% 90%, rgba(42, 26, 53, 0.9) 0%, transparent 55%),
+    linear-gradient(145deg, #0d0a0e 0%, #1a0e1e 45%, #0d1210 100%);
+  border: 1px solid rgba(196, 80, 106, 0.22);
+}
+
+.sc-glow {
+  position: absolute;
+  width: 60%;
+  height: 60%;
+  top: 20%;
+  left: 20%;
+  background: radial-gradient(ellipse, rgba(196, 80, 106, 0.18) 0%, transparent 70%);
+  animation: scGlowPulse 3.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes scGlowPulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.sc-orb {
+  position: absolute;
+  width: 45%;
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 45, 61, 0.35) 0%, transparent 70%);
+  border: 1px solid rgba(196, 80, 106, 0.15);
+  animation: scOrbRotate 8s linear infinite;
+}
+
+@keyframes scOrbRotate {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.sc-front-label {
+  position: absolute;
+  bottom: 2.2rem;
+  left: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  z-index: 2;
+}
+
+.sc-eyebrow {
+  font-family: 'IM Fell English SC', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.38em;
+  color: var(--rose-glow);
+  opacity: 0.7;
+  text-transform: uppercase;
+}
+
+.sc-name {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  color: var(--cream);
+  line-height: 1;
+  text-shadow: 0 0 30px rgba(196, 80, 106, 0.5);
+}
+
+.sc-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--rose-pale);
+  opacity: 0.65;
+  letter-spacing: 0.06em;
+}
+
+.sc-rose {
+  position: absolute;
+  top: 1.8rem;
+  right: 2rem;
+  font-size: 3.5rem;
+  opacity: 0.12;
+  filter: sepia(1) hue-rotate(295deg);
+  animation: scRoseFloat 5s ease-in-out infinite;
+  z-index: 1;
+}
+
+@keyframes scRoseFloat {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+/* ── BACK FACE ── */
+.scroll-card-back {
+  transform: rotateY(180deg);
+  background: radial-gradient(ellipse at 50% 38%, rgba(42, 26, 53, 0.88) 0%, rgba(13, 10, 14, 0.97) 78%);
+  border: 1px solid rgba(196, 80, 106, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sc-portrait-rune {
+  font-size: 7rem;
+  opacity: 0.08;
+  filter: sepia(1) hue-rotate(290deg);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  user-select: none;
+}
+
+.sc-portrait-hint {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--rose-pale);
+  opacity: 0.45;
+  letter-spacing: 0.18em;
+  position: relative;
+  z-index: 2;
+  text-transform: uppercase;
+}
+
+/* ── SHARED CORNER BRACKETS ── */
+.sc-corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--rose-glow);
+  border-style: solid;
+  opacity: 0.5;
+  z-index: 4;
+}
+
+.sc-tl { top: 0; left: 0; border-width: 2px 0 0 2px; }
+.sc-tr { top: 0; right: 0; border-width: 2px 2px 0 0; }
+.sc-bl { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
+.sc-br { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+
+/* Light theme adjustments for scroll card */
+body.light-theme .scroll-card-front {
+  background:
+    radial-gradient(ellipse at 30% 60%, rgba(196, 80, 106, 0.25) 0%, transparent 55%),
+    radial-gradient(ellipse at 75% 20%, rgba(122, 158, 126, 0.2) 0%, transparent 50%),
+    linear-gradient(145deg, #faf7f0 0%, #f5e4e8 45%, #eef4ee 100%);
+  border-color: rgba(196, 80, 106, 0.35);
+}
+
+body.light-theme .sc-name {
+  color: #2a0e1e;
+}
+
+body.light-theme .scroll-card-back {
+  background: radial-gradient(ellipse at 50% 38%, rgba(245, 228, 232, 0.8) 0%, rgba(251, 248, 240, 0.98) 78%);
+  border-color: rgba(196, 80, 106, 0.3);
+}
+

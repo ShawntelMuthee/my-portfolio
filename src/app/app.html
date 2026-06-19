@@ -36,14 +36,25 @@
       <a href="#about" class="btn-ghost">learn more →</a>
     </div>
   </div>
-  <div class="hero-right">
-    <div class="scene-frame">
-      <div class="scene-label">Interactive 3D Scene</div>
-      <div class="corner corner-tl"></div><div class="corner corner-tr"></div>
-      <div class="corner corner-bl"></div><div class="corner corner-br"></div>
-      <canvas id="hero-canvas"></canvas>
+
+  <!-- The flip card lives here in the hero right column -->
+  <div class="hero-right" id="hero-right">
+    <div id="flip-card-hero" class="flip-card-hero">
+      <div class="sc-corner sc-tl"></div>
+      <div class="sc-corner sc-tr"></div>
+      <div class="sc-corner sc-bl"></div>
+      <div class="sc-corner sc-br"></div>
+      <div class="sc-glow"></div>
+      <div class="sc-orb"></div>
+      <div class="sc-front-label">
+        <span class="sc-eyebrow">Portfolio</span>
+        <span class="sc-name">S. M.</span>
+        <span class="sc-tagline">Developer &amp; Digital Artisan</span>
+      </div>
+      <div class="sc-rose">🌹</div>
     </div>
   </div>
+
   <div class="scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div>
 </section>
 
@@ -51,14 +62,13 @@
 
 <!-- ABOUT -->
 <section class="about" id="about">
-  <div class="portrait-wrap">
-    <div class="portrait-inner">
+  <!-- left: portrait slot — the card animates INTO this -->
+  <div class="portrait-wrap" id="portrait-wrap">
+    <div class="portrait-inner" id="portrait-inner">
       <div class="portrait-rune">🌹</div>
       <div class="portrait-hint">shawntel m.</div>
-      
-      <!-- Floating petals inside the velvet portrait frame -->
-      <div *ngFor="let petal of petals" 
-           class="petal" 
+      <div *ngFor="let petal of petals"
+           class="petal"
            [style.width.px]="petal.width"
            [style.height.px]="petal.height"
            [style.top.%]="petal.top"
@@ -68,6 +78,7 @@
       </div>
     </div>
   </div>
+
   <div>
     <div class="s-label">About the Maker</div>
     <h2 class="s-title" style="margin-bottom: 1.5rem;">Behind the <em>bramble</em></h2>
@@ -186,8 +197,6 @@
   </div>
 </section>
 
-
-
 <!-- CONTACT -->
 <section class="contact" id="contact">
   <div class="s-label" style="justify-content: center;">Get In Touch</div>
@@ -205,3 +214,38 @@
   <div class="ft">Made with longing &amp; late nights ✦ 2026</div>
   <div class="ft">Built in Angular + Three.js</div>
 </footer>
+
+<!--
+  FLOATING SCROLL CARD
+  This element is position:fixed and driven entirely by JS.
+  It starts at the hero-right position (small) and ends at portrait-wrap (full size).
+  It flips (rotateY 180°) as it travels.
+-->
+<div id="scroll-card" class="scroll-card" aria-hidden="true">
+  <div class="scroll-card-inner" id="scroll-card-inner">
+    <!-- FRONT: shown in hero -->
+    <div class="scroll-card-face scroll-card-front">
+      <div class="sc-corner sc-tl"></div>
+      <div class="sc-corner sc-tr"></div>
+      <div class="sc-corner sc-bl"></div>
+      <div class="sc-corner sc-br"></div>
+      <div class="sc-glow"></div>
+      <div class="sc-orb"></div>
+      <div class="sc-front-label">
+        <span class="sc-eyebrow">Portfolio</span>
+        <span class="sc-name">S. M.</span>
+        <span class="sc-tagline">Developer &amp; Digital Artisan</span>
+      </div>
+      <div class="sc-rose">🌹</div>
+    </div>
+    <!-- BACK: shown in about — portrait placeholder -->
+    <div class="scroll-card-face scroll-card-back">
+      <div class="sc-corner sc-tl"></div>
+      <div class="sc-corner sc-tr"></div>
+      <div class="sc-corner sc-bl"></div>
+      <div class="sc-corner sc-br"></div>
+      <div class="sc-portrait-rune">🌹</div>
+      <div class="sc-portrait-hint">shawntel m.</div>
+    </div>
+  </div>
+</div>
