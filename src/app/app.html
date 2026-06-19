@@ -1,0 +1,198 @@
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<nav>
+  <div class="nav-logo" (click)="scrollToTop()">A<span>.</span>Portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#projects">Works</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li>
+      <button class="theme-toggle" (click)="toggleTheme()" aria-label="Toggle Light/Dark Theme">
+        <span class="toggle-icon">{{ isDarkMode ? '☼' : '☾' }}</span>
+      </button>
+    </li>
+    <li><div class="nav-dot"></div></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg-vignette"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">Creative Developer &amp; Digital Artisan</div>
+    <h1 class="hero-name">Shawntel<br>M<span>.</span></h1>
+    <p class="hero-title">Weaving worlds between code &amp; canvas</p>
+    <p class="hero-desc">I build immersive digital experiences that bloom in the space between reality and reverie — AR galleries, interactive games, and bespoke web crafts stitched with intention.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary"><span>View My Work</span><span>↓</span></a>
+      <a href="#about" class="btn-ghost">learn more →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="scene-frame">
+      <div class="scene-label">Interactive 3D Scene</div>
+      <div class="corner corner-tl"></div><div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div><div class="corner corner-br"></div>
+      <canvas id="hero-canvas"></canvas>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-sym">✦</div><div class="divider-line"></div></div>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="s-label">Selected Works</div>
+  <h2 class="s-title">Crafted with <em>thorns &amp; wonder</em></h2>
+  <div class="grid">
+    <!-- 01 Virtual Art Gallery (Featured - Span 2) -->
+    <div class="card card-wide">
+      <div class="card-inner">
+        <div class="card-bg bg1"></div>
+        <canvas id="c1" class="card-canvas"></canvas>
+        <div class="card-overlay"></div>
+        <div class="card-num">01</div>
+        <div class="card-content">
+          <div class="card-tag">AR · WebGL · Creative Tech</div>
+          <h3 class="card-title">Virtual Art Gallery</h3>
+          <p class="card-desc">An augmented reality experience that conjures artwork into your living space — browse curated pieces and watch them materialise on your walls through the lens.</p>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+    </div>
+
+    <!-- 02 Arcade Ticketing System (Span 1) -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-bg bg2"></div>
+        <canvas id="c2" class="card-canvas"></canvas>
+        <div class="card-overlay"></div>
+        <div class="card-num">02</div>
+        <div class="card-content">
+          <div class="card-tag">Systems · UI/UX · Web App</div>
+          <h3 class="card-title">Arcade Ticketing System</h3>
+          <p class="card-desc">Real-time ticketing, score tracking, and a dashboard that feels like the inside of a neon-lit arcade cabinet.</p>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+    </div>
+
+    <!-- 03 Gaming Intro Sequence (Span 1) -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-bg bg3"></div>
+        <canvas id="c3" class="card-canvas"></canvas>
+        <div class="card-overlay"></div>
+        <div class="card-num">03</div>
+        <div class="card-content">
+          <div class="card-tag">Motion · Three.js · Animation</div>
+          <h3 class="card-title">Gaming Intro Sequence</h3>
+          <p class="card-desc">A cinematic intro with dramatic camera sweeps, particle storms, and a title reveal that sets the world's tone.</p>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+    </div>
+
+    <!-- 04 Boutique Website (Span 1) -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-bg bg4"></div>
+        <canvas id="c4" class="card-canvas"></canvas>
+        <div class="card-overlay"></div>
+        <div class="card-num">04</div>
+        <div class="card-content">
+          <div class="card-tag">E-Commerce · Brand · Web</div>
+          <h3 class="card-title">Boutique Website</h3>
+          <p class="card-desc">Editorial-grade digital home for a fashion boutique — soft textures, micro-animations, and intimate browsing.</p>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+    </div>
+
+    <!-- 05 ADHD Calm Companion (Span 1) -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-bg bg5"></div>
+        <canvas id="c5" class="card-canvas"></canvas>
+        <div class="card-overlay"></div>
+        <div class="card-num">05</div>
+        <div class="card-content">
+          <div class="card-tag">Productivity · Flutter · UX</div>
+          <h3 class="card-title">ADHD Calm Companion</h3>
+          <p class="card-desc">A structured quietude companion to navigate cognitive noise. Guided breathing, gentle tactile feedback, and focus trees.</p>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+    </div>
+
+    <!-- 06 Gathering Grounds / Events App (Span 2) -->
+    <div class="card card-wide">
+      <div class="card-inner">
+        <div class="card-bg bg6"></div>
+        <canvas id="c6" class="card-canvas"></canvas>
+        <div class="card-overlay"></div>
+        <div class="card-num">06</div>
+        <div class="card-content">
+          <div class="card-tag">Community · Web · Angular</div>
+          <h3 class="card-title">Gathering Grounds</h3>
+          <p class="card-desc">A registry for intimate gatherings, quiet rituals, and collaborative events. Real-time invites and shared digital memories.</p>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-sym">❧</div><div class="divider-line"></div></div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="portrait-wrap">
+    <div class="portrait-inner">
+      <div class="portrait-rune">🌹</div>
+      <div class="portrait-hint">shawntel m.</div>
+      
+      <!-- Floating petals inside the velvet portrait frame -->
+      <div *ngFor="let petal of petals" 
+           class="petal" 
+           [style.width.px]="petal.width"
+           [style.height.px]="petal.height"
+           [style.top.%]="petal.top"
+           [style.left.%]="petal.left"
+           [style.animation-duration.s]="petal.duration"
+           [style.animation-delay.s]="petal.delay">
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="s-label">About the Maker</div>
+    <h2 class="s-title" style="margin-bottom: 1.5rem;">Behind the <em>bramble</em></h2>
+    <p class="about-body">I am a developer who builds from feeling first. My work lives at the intersection of emotion and engineering — where a button press carries weight and a loading screen tells a story.</p>
+    <p class="about-body">Drawn to the soft melancholy of cottage dusk and the ache of unspoken things, I pour these textures into every interface I touch. I believe digital spaces deserve the same soul as a handwritten letter left in the rain.</p>
+    <div class="chips">
+      <div class="chip r">Three.js</div><div class="chip r">Angular</div><div class="chip r">WebGL</div>
+      <div class="chip s">AR / WebXR</div><div class="chip s">CSS Art</div><div class="chip s">GSAP</div>
+      <div class="chip g">UI Design</div><div class="chip g">Creative Dev</div><div class="chip g">Figma</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="s-label" style="justify-content: center;">Get In Touch</div>
+  <h2 class="contact-heading">Let's build something <em style="font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--rose-pale);">unforgettable</em></h2>
+  <p class="contact-sub">Open to freelance, collaborations, and creative chaos.</p>
+  <div class="contact-links">
+    <a href="#" class="cl">GitHub</a>
+    <a href="#" class="cl">Dribbble</a>
+    <a href="#" class="cl">LinkedIn</a>
+    <a href="mailto:hello@shawntel.dev" class="cl">hello&#64;shawntel.dev</a>
+  </div>
+</section>
+
+<footer>
+  <div class="ft">Made with longing &amp; late nights ✦ 2026</div>
+  <div class="ft">Built in Angular + Three.js</div>
+</footer>

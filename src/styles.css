@@ -1,0 +1,149 @@
+/* Global Design Tokens & Themes */
+:root {
+  /* Dark Mode Default */
+  --ink: #0d0a0e;
+  --deep: #120d18;
+  --mist: #1e1528;
+  --velvet: #2a1a35;
+  --rose-dark: #4a1525;
+  --rose: #8b2d3d;
+  --rose-glow: #c4506a;
+  --rose-pale: #e8a0b0;
+  --sage: #3d5442;
+  --sage-light: #7a9e7e;
+  --gold: #b8965a;
+  --gold-pale: #e8d5a3;
+  --cream: #f0e8d8;
+  --muted: #6b5a72;
+
+  --cursor-blend: screen;
+  --grain-opacity: 0.35;
+}
+
+body.light-theme {
+  /* Light Mode (Pastel Yellow / Warm Parchment) */
+  --ink: #fbf8f0;
+  --deep: #faf4e3;
+  --mist: #f3edd8;
+  --velvet: #e8dfc7;
+  --rose-dark: #f5e4e8;
+  --rose: #b33e56;
+  --rose-glow: #c44c68;
+  --rose-pale: #7d263a;
+  --sage: #bdccbe;
+  --sage-light: #3d5942;
+  --gold: #dfd0ab;
+  --gold-pale: #785a22;
+  --cream: #1e1822; /* Dark ink text for light background */
+  --muted: #796d80;
+
+  --cursor-blend: multiply;
+  --grain-opacity: 0.25;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ink);
+  color: var(--cream);
+  font-family: 'Crimson Pro', serif;
+  overflow-x: hidden;
+  cursor: none; /* Hide default cursor to use custom cursor */
+  transition:
+    background-color 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    color 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Custom interactive scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rose-dark);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--rose-glow);
+}
+
+/* Custom cursor */
+#cursor {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--rose-glow);
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition:
+    transform 0.1s,
+    opacity 0.3s;
+  mix-blend-mode: var(--cursor-blend);
+}
+
+#cursor-ring {
+  position: fixed;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--rose-glow);
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease;
+  mix-blend-mode: var(--cursor-blend);
+}
+
+/* Grain Overlay for sadcore cottagecore paper texture */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: var(--grain-opacity);
+  pointer-events: none;
+  z-index: 9998;
+  transition: opacity 0.8s ease;
+}
+
+/* Ambient particles */
+.pt {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  animation: driftUp linear infinite;
+}
+
+@keyframes driftUp {
+  0% {
+    transform: translateY(105vh) translateX(0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-8vh) translateX(var(--dx));
+    opacity: 0;
+  }
+}
