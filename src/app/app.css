@@ -173,11 +173,41 @@ nav {
   color: var(--cream);
   text-shadow: 0 0 100px rgba(196, 80, 106, 0.45), 0 0 30px rgba(196, 80, 106, 0.2);
   margin-bottom: 0.9rem;
-  animation: fadeUp 0.8s 0.1s ease both;
 }
 
-.hero-name span {
+/* Name line — each line is a flex row with overflow hidden to clip letters */
+.name-line {
+  display: block;
+  overflow: hidden;
+  line-height: 1.1;
+}
+
+/* Individual letter — slides up from below its clip container */
+.letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(110%);
+  animation: letterReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(0.05s + var(--i) * 0.06s);
+}
+
+/* The dot after M gets the rose accent color */
+.letter-dot {
   color: var(--rose-glow);
+}
+
+@keyframes letterReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(110%);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .hero-title {

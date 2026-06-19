@@ -4,8 +4,8 @@
 <nav>
   <div class="nav-logo" (click)="scrollToTop()">Shawntel <span>M</span></div>
   <ul class="nav-links">
-    <li><a href="#projects">Works</a></li>
     <li><a href="#about">About</a></li>
+    <li><a href="#projects">Works</a></li>
     <li><a href="#contact">Contact</a></li>
     <li>
       <button class="theme-toggle" (click)="toggleTheme()" aria-label="Toggle Light/Dark Theme">
@@ -21,7 +21,14 @@
   <div class="hero-bg-vignette"></div>
   <div class="hero-left">
     <div class="hero-eyebrow">Creative Developer &amp; Digital Artisan</div>
-    <h1 class="hero-name">Shawntel<br>M<span>.</span></h1>
+    <h1 class="hero-name">
+      <span class="name-line" aria-label="Shawntel">
+        <span class="letter" style="--i:0">S</span><span class="letter" style="--i:1">h</span><span class="letter" style="--i:2">a</span><span class="letter" style="--i:3">w</span><span class="letter" style="--i:4">n</span><span class="letter" style="--i:5">t</span><span class="letter" style="--i:6">e</span><span class="letter" style="--i:7">l</span>
+      </span>
+      <span class="name-line" aria-label="M.">
+        <span class="letter" style="--i:8">M</span><span class="letter letter-dot" style="--i:9">.</span>
+      </span>
+    </h1>
     <p class="hero-title">Weaving worlds between code &amp; canvas</p>
     <p class="hero-desc">I build immersive digital experiences that bloom in the space between reality and reverie — AR galleries, interactive games, and bespoke web crafts stitched with intention.</p>
     <div class="hero-actions">
@@ -38,6 +45,40 @@
     </div>
   </div>
   <div class="scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-sym">❧</div><div class="divider-line"></div></div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="portrait-wrap">
+    <div class="portrait-inner">
+      <div class="portrait-rune">🌹</div>
+      <div class="portrait-hint">shawntel m.</div>
+      
+      <!-- Floating petals inside the velvet portrait frame -->
+      <div *ngFor="let petal of petals" 
+           class="petal" 
+           [style.width.px]="petal.width"
+           [style.height.px]="petal.height"
+           [style.top.%]="petal.top"
+           [style.left.%]="petal.left"
+           [style.animation-duration.s]="petal.duration"
+           [style.animation-delay.s]="petal.delay">
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="s-label">About the Maker</div>
+    <h2 class="s-title" style="margin-bottom: 1.5rem;">Behind the <em>bramble</em></h2>
+    <p class="about-body">I am a developer who builds from feeling first. My work lives at the intersection of emotion and engineering — where a button press carries weight and a loading screen tells a story.</p>
+    <p class="about-body">Drawn to the soft melancholy of cottage dusk and the ache of unspoken things, I pour these textures into every interface I touch. I believe digital spaces deserve the same soul as a handwritten letter left in the rain.</p>
+    <div class="chips">
+      <div class="chip r">Three.js</div><div class="chip r">Angular</div><div class="chip r">WebGL</div>
+      <div class="chip s">AR / WebXR</div><div class="chip s">CSS Art</div><div class="chip s">GSAP</div>
+      <div class="chip g">UI Design</div><div class="chip g">Creative Dev</div><div class="chip g">Figma</div>
+    </div>
+  </div>
 </section>
 
 <div class="divider"><div class="divider-line"></div><div class="divider-sym">✦</div><div class="divider-line"></div></div>
@@ -145,39 +186,7 @@
   </div>
 </section>
 
-<div class="divider"><div class="divider-line"></div><div class="divider-sym">❧</div><div class="divider-line"></div></div>
 
-<!-- ABOUT -->
-<section class="about" id="about">
-  <div class="portrait-wrap">
-    <div class="portrait-inner">
-      <div class="portrait-rune">🌹</div>
-      <div class="portrait-hint">shawntel m.</div>
-      
-      <!-- Floating petals inside the velvet portrait frame -->
-      <div *ngFor="let petal of petals" 
-           class="petal" 
-           [style.width.px]="petal.width"
-           [style.height.px]="petal.height"
-           [style.top.%]="petal.top"
-           [style.left.%]="petal.left"
-           [style.animation-duration.s]="petal.duration"
-           [style.animation-delay.s]="petal.delay">
-      </div>
-    </div>
-  </div>
-  <div>
-    <div class="s-label">About the Maker</div>
-    <h2 class="s-title" style="margin-bottom: 1.5rem;">Behind the <em>bramble</em></h2>
-    <p class="about-body">I am a developer who builds from feeling first. My work lives at the intersection of emotion and engineering — where a button press carries weight and a loading screen tells a story.</p>
-    <p class="about-body">Drawn to the soft melancholy of cottage dusk and the ache of unspoken things, I pour these textures into every interface I touch. I believe digital spaces deserve the same soul as a handwritten letter left in the rain.</p>
-    <div class="chips">
-      <div class="chip r">Three.js</div><div class="chip r">Angular</div><div class="chip r">WebGL</div>
-      <div class="chip s">AR / WebXR</div><div class="chip s">CSS Art</div><div class="chip s">GSAP</div>
-      <div class="chip g">UI Design</div><div class="chip g">Creative Dev</div><div class="chip g">Figma</div>
-    </div>
-  </div>
-</section>
 
 <!-- CONTACT -->
 <section class="contact" id="contact">
