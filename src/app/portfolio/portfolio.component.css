@@ -1,0 +1,300 @@
+@import '../app.css';
+
+.portfolio-header {
+  padding: 6rem 2rem 4rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.portfolio-desc {
+  max-width: 800px;
+  margin: 2rem auto 0;
+  color: var(--text-muted);
+  line-height: 1.8;
+  font-size: 1.1rem;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto 4rem;
+}
+
+.overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(10, 10, 10, 0.6);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.overlay-card-container {
+  position: absolute;
+  top: 5vh;
+  left: 5vw;
+  width: 44vw;
+  height: 86vh;
+  transform-origin: top left;
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.overlay-card {
+  width: 100%;
+  height: 100%;
+  background: rgba(8, 8, 12, 0.98);
+  border-radius: 24px;
+  box-shadow: 0 40px 90px rgba(0,0,0,0.45);
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.overlay-card-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.slides-wrapper {
+  display: grid;
+  grid-auto-rows: 100%;
+  height: 100%;
+  transition: transform 420ms ease;
+}
+
+.slide {
+  width: 100%;
+  min-height: 100%;
+  padding: 18px 20px;
+  box-sizing: border-box;
+}
+
+.slide-card {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  box-shadow: inset 0 0 45px rgba(0,0,0,0.24);
+}
+
+.slide.bg1 .slide-card { background: linear-gradient(135deg, #8b2d3d, #4a1525); }
+.slide.bg2 .slide-card { background: linear-gradient(135deg, #4a1525, #3d5442); }
+.slide.bg3 .slide-card { background: linear-gradient(135deg, #7a9e7e, #b8965a); }
+.slide.bg4 .slide-card { background: linear-gradient(135deg, #b8965a, #8b2d3d); }
+.slide.bg5 .slide-card { background: linear-gradient(135deg, #3d5442, #7a9e7e); }
+.slide.bg6 .slide-card { background: linear-gradient(135deg, #e8a0b0, #b8965a); }
+
+.details-panel {
+  position: absolute;
+  top: 10vh;
+  right: 5vw;
+  width: 40vw;
+  max-width: 480px;
+  height: 86vh;
+  background: rgba(10,10,12,0.98);
+  border-radius: 24px;
+  padding: 2rem;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity 320ms ease 220ms, transform 320ms ease 220ms;
+  pointer-events: none;
+}
+
+.details-panel.visible {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.details-header {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.details-tag {
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.details-title {
+  font-size: clamp(2.2rem, 3vw, 3rem);
+  margin: 0;
+  line-height: 1.02;
+}
+
+.details-desc {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.9;
+}
+
+.details-meta {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.meta-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.meta-label {
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+}
+
+.meta-value {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.overlay-card-container.expanded ~ .details-panel {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.portfolio-card {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-8px);
+}
+
+.portfolio-card .card-inner {
+  aspect-ratio: auto;
+  min-height: 480px;
+}
+
+/* Enforce larger portfolio cards and disable app-wide size caps */
+.portfolio-grid .portfolio-card {
+  min-height: 480px;
+  max-height: none;
+  height: auto;
+}
+
+.portfolio-grid .portfolio-card .card-visual {
+  min-height: 360px;
+  height: 360px;
+}
+
+/* Tile-style visuals for portfolio list */
+.card-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.card-vertical .card-visual {
+  height: 520px;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  background: var(--card-bg, #eee);
+}
+
+.card-meta--below {
+  padding: 0 0.25rem 0.5rem 0.25rem;
+}
+
+.card-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.card-visual .card-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: saturate(0.95) contrast(0.98);
+}
+
+.card-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.overlay-btn {
+  pointer-events: auto;
+  background: rgba(0,0,0,0.76);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.portfolio-card:hover .overlay-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card-title {
+  font-size: 1.4rem;
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.card-tag {
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.meta-right {
+  text-align: right;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.meta-value {
+  font-weight: 700;
+  color: var(--cream);
+}
+
+@media (max-width: 768px) {
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+  
+  .portfolio-header {
+    padding: 4rem 1rem 2rem;
+  }
+}

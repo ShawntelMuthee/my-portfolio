@@ -1,0 +1,48 @@
+<div *ngIf="project" class="project-detail">
+  <!-- Back Home button removed; using centered Back to Portfolio below -->
+
+  <section class="project-detail-main">
+    <div class="project-summary-header">
+      <div class="project-num">{{ project.num }}</div>
+      <div class="project-tag">{{ project.tag }}</div>
+      <h1 class="project-title">{{ project.title }}</h1>
+    </div>
+
+    <div class="project-description-wrap">
+      <div class="project-description">
+        <p>{{ project.fullDesc }}</p>
+      </div>
+      <div class="project-meta">
+        <div class="meta-item" *ngIf="project.industry">
+          <span class="meta-label">Industry</span>
+          <span class="meta-value">{{ project.industry }}</span>
+        </div>
+        <div class="meta-item" *ngIf="project.services">
+          <span class="meta-label">Services</span>
+          <span class="meta-value">{{ project.services }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-slideshow" (wheel)="onSlideshowWheel($event)">
+      <div class="slides-wrapper" [style.transform]="'translateY(-' + currentSlide * 100 + '%)'">
+        <div class="slide" *ngFor="let s of project.slides" [class]="s">
+          <div class="slide-card" [class]="s"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="project-nav">
+    <button class="nav-btn prev" (click)="goBack()">
+      <span>←</span> Back to Portfolio
+    </button>
+  </section>
+</div>
+
+<div *ngIf="!project" class="project-not-found">
+  <h2>Project not found</h2>
+  <div class="project-nav">
+    <button class="nav-btn prev" (click)="goBack()">← Back to Portfolio</button>
+  </div>
+</div>

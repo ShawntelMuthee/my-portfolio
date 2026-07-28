@@ -1,5 +1,6 @@
 import { Component, OnInit, AfterViewInit, OnDestroy, NgZone, Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser, CommonModule } from '@angular/common';
+import { RouterModule, Router, NavigationEnd } from '@angular/router';
 import * as THREE from 'three';
 
 interface Petal {
@@ -14,12 +15,13 @@ interface Petal {
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterModule],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App implements OnInit, AfterViewInit, OnDestroy {
   isDarkMode = true;
+  isHomeRoute = false;
   petals: Petal[] = [];
   private animationFrameId: any;
   private renderers: THREE.WebGLRenderer[] = [];
@@ -28,6 +30,7 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
 
 
   constructor(
+    private router: Router,
     private ngZone: NgZone,
     @Inject(PLATFORM_ID) platformId: Object
   ) {
@@ -36,6 +39,14 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnInit() {
     if (!this.isBrowser) return;
+
+    // determine whether we're on the home route and keep it in sync
+    this.isHomeRoute = this.router.url === '/' || this.router.url === '';
+    this.router.events.subscribe((event) => {
+      if (event instanceof NavigationEnd) {
+        this.isHomeRoute = event.urlAfterRedirects === '/' || event.urlAfterRedirects === '';
+      }
+    });
 
     // Generate random rose petals for the portrait placeholder
     this.generatePetals();
@@ -88,6 +99,11 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
 
   scrollToTop() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  viewProject(id: string) {
+    // portfolio removed — redirect to home
+    this.router.navigate(['/']);
   }
 
   private generatePetals() {
@@ -240,14 +256,18 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
       const eased = ease(progress);
 
       // --- SIZES ---
-      // From: hero-right rect  (small, portrait proportions)
+      // From: static flip-card-hero rect (small card centred in hero-right)
       // To:   portrait-wrap rect (full about-column size)
-      const fw = lerp(heroRect.width,  aboutRect.width,  eased);
-      const fh = lerp(heroRect.height, aboutRect.height, eased);
+      // This gives the "small in hero → grows as it rotates" effect.
+      const startRect = heroCardStatic
+        ? heroCardStatic.getBoundingClientRect()
+        : heroRect;
+      const fw = lerp(startRect.width,  aboutRect.width,  eased);
+      const fh = lerp(startRect.height, aboutRect.height, eased);
 
       // --- POSITION (top-left corner) ---
-      const fl = lerp(heroRect.left, aboutRect.left, eased);
-      const ft = lerp(heroRect.top,  aboutRect.top,  eased);
+      const fl = lerp(startRect.left, aboutRect.left, eased);
+      const ft = lerp(startRect.top,  aboutRect.top,  eased);
 
       // --- ROTATION (flip) ---
       const rotY = eased * 180;

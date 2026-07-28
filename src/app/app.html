@@ -2,10 +2,10 @@
 <div id="cursor-ring"></div>
 
 <nav>
-  <div class="nav-logo" (click)="scrollToTop()">Shawntel <span>M</span></div>
+  <div class="nav-logo" routerLink="/">Shawntel <span>M</span></div>
   <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#projects">Works</a></li>
+    <li><a routerLink="/">Home</a></li>
+    <li><a routerLink="/works">Works</a></li>
     <li><a href="#contact">Contact</a></li>
     <li>
       <button class="theme-toggle" (click)="toggleTheme()" aria-label="Toggle Light/Dark Theme">
@@ -15,6 +15,9 @@
     <li><div class="nav-dot"></div></li>
   </ul>
 </nav>
+
+<main>
+  <ng-container *ngIf="isHomeRoute">
 
 <!-- HERO -->
 <section class="hero" id="hero">
@@ -32,8 +35,7 @@
     <p class="hero-title">Weaving worlds between code &amp; canvas</p>
     <p class="hero-desc">I build immersive digital experiences that bloom in the space between reality and reverie — AR galleries, interactive games, and bespoke web crafts stitched with intention.</p>
     <div class="hero-actions">
-      <a href="#projects" class="btn-primary"><span>View My Work</span><span>↓</span></a>
-      <a href="#about" class="btn-ghost">learn more →</a>
+      <a href="#about" class="btn-primary"><span>Learn about me</span></a>
     </div>
   </div>
 
@@ -94,108 +96,103 @@
 
 <div class="divider"><div class="divider-line"></div><div class="divider-sym">✦</div><div class="divider-line"></div></div>
 
-<!-- PROJECTS -->
-<section class="projects" id="projects">
+<section class="selected-works" id="works">
   <div class="s-label">Selected Works</div>
-  <h2 class="s-title">Crafted with <em>thorns &amp; wonder</em></h2>
-  <div class="grid">
-    <!-- 01 Virtual Art Gallery (Featured - Span 2) -->
-    <div class="card card-wide">
-      <div class="card-inner">
-        <div class="card-bg bg1"></div>
-        <canvas id="c1" class="card-canvas"></canvas>
-        <div class="card-overlay"></div>
-        <div class="card-num">01</div>
-        <div class="card-content">
-          <div class="card-tag">AR · WebGL · Creative Tech</div>
-          <h3 class="card-title">Virtual Art Gallery</h3>
-          <p class="card-desc">An augmented reality experience that conjures artwork into your living space — browse curated pieces and watch them materialise on your walls through the lens.</p>
+  
+  <div class="grid-3">
+    <article class="card card-3 featured-card">
+      <div class="card-inner card-side">
+        <div class="card-visual">
+          <div class="card-bg bg1"></div>
+          <canvas id="c1" class="card-canvas"></canvas>
+          <div class="card-overlay"></div>
         </div>
-        <div class="card-arrow">→</div>
+        <div class="card-meta">
+          <div class="card-meta-top">
+            <span class="card-tag">AR · WebGL · Creative Tech</span>
+            <h3 class="card-title">Virtual Art Gallery</h3>
+          </div>
+          <div class="card-desc-wrap">
+            <p class="card-desc">An augmented reality experience that conjures artwork into your living space — watch pieces materialise and move with each interaction.</p>
+          </div>
+          <div class="meta-list">
+            <div class="meta-item">
+              <span class="meta-label">Languages</span>
+              <span class="meta-value">JavaScript</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Framework</span>
+              <span class="meta-value">Three.js</span>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </article>
 
-    <!-- 02 Arcade Ticketing System (Span 1) -->
-    <div class="card">
-      <div class="card-inner">
-        <div class="card-bg bg2"></div>
-        <canvas id="c2" class="card-canvas"></canvas>
-        <div class="card-overlay"></div>
-        <div class="card-num">02</div>
-        <div class="card-content">
-          <div class="card-tag">Systems · UI/UX · Web App</div>
-          <h3 class="card-title">Arcade Ticketing System</h3>
-          <p class="card-desc">Real-time ticketing, score tracking, and a dashboard that feels like the inside of a neon-lit arcade cabinet.</p>
+    <article class="card card-3 featured-card">
+      <div class="card-inner card-side">
+        <div class="card-visual">
+          <div class="card-bg bg2"></div>
+          <canvas id="c2" class="card-canvas"></canvas>
+          <div class="card-overlay"></div>
         </div>
-        <div class="card-arrow">→</div>
+        <div class="card-meta">
+          <div class="card-meta-top">
+            <span class="card-tag">Systems · UI/UX · Web App</span>
+            <h3 class="card-title">Arcade Ticketing System</h3>
+          </div>
+          <div class="card-desc-wrap">
+            <p class="card-desc">A responsive ticketing dashboard built for fast-paced event flow, combining elegant controls with bright interactive motion.</p>
+          </div>
+          <div class="meta-list">
+            <div class="meta-item">
+              <span class="meta-label">Languages</span>
+              <span class="meta-value">TypeScript</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Framework</span>
+              <span class="meta-value">Angular</span>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </article>
 
-    <!-- 03 Gaming Intro Sequence (Span 1) -->
-    <div class="card">
-      <div class="card-inner">
-        <div class="card-bg bg3"></div>
-        <canvas id="c3" class="card-canvas"></canvas>
-        <div class="card-overlay"></div>
-        <div class="card-num">03</div>
-        <div class="card-content">
-          <div class="card-tag">Motion · Three.js · Animation</div>
-          <h3 class="card-title">Gaming Intro Sequence</h3>
-          <p class="card-desc">A cinematic intro with dramatic camera sweeps, particle storms, and a title reveal that sets the world's tone.</p>
+    <article class="card card-3 featured-card">
+      <div class="card-inner card-side">
+        <div class="card-visual">
+          <div class="card-bg bg3"></div>
+          <canvas id="c3" class="card-canvas"></canvas>
+          <div class="card-overlay"></div>
         </div>
-        <div class="card-arrow">→</div>
-      </div>
-    </div>
-
-    <!-- 04 Boutique Website (Span 1) -->
-    <div class="card">
-      <div class="card-inner">
-        <div class="card-bg bg4"></div>
-        <canvas id="c4" class="card-canvas"></canvas>
-        <div class="card-overlay"></div>
-        <div class="card-num">04</div>
-        <div class="card-content">
-          <div class="card-tag">E-Commerce · Brand · Web</div>
-          <h3 class="card-title">Boutique Website</h3>
-          <p class="card-desc">Editorial-grade digital home for a fashion boutique — soft textures, micro-animations, and intimate browsing.</p>
+        <div class="card-meta">
+          <div class="card-meta-top">
+            <span class="card-tag">Motion · Three.js · Animation</span>
+            <h3 class="card-title">Gaming Intro Sequence</h3>
+          </div>
+          <div class="card-desc-wrap">
+            <p class="card-desc">A cinematic opener with glowing particles and layered motion — designed to feel like a premium game title reveal on the web.</p>
+          </div>
+          <div class="meta-list">
+            <div class="meta-item">
+              <span class="meta-label">Languages</span>
+              <span class="meta-value">JavaScript</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Framework</span>
+              <span class="meta-value">Three.js</span>
+            </div>
+          </div>
         </div>
-        <div class="card-arrow">→</div>
       </div>
-    </div>
-
-    <!-- 05 ADHD Calm Companion (Span 1) -->
-    <div class="card">
-      <div class="card-inner">
-        <div class="card-bg bg5"></div>
-        <canvas id="c5" class="card-canvas"></canvas>
-        <div class="card-overlay"></div>
-        <div class="card-num">05</div>
-        <div class="card-content">
-          <div class="card-tag">Productivity · Flutter · UX</div>
-          <h3 class="card-title">ADHD Calm Companion</h3>
-          <p class="card-desc">A structured quietude companion to navigate cognitive noise. Guided breathing, gentle tactile feedback, and focus trees.</p>
-        </div>
-        <div class="card-arrow">→</div>
-      </div>
-    </div>
-
-    <!-- 06 Gathering Grounds / Events App (Span 2) -->
-    <div class="card card-wide">
-      <div class="card-inner">
-        <div class="card-bg bg6"></div>
-        <canvas id="c6" class="card-canvas"></canvas>
-        <div class="card-overlay"></div>
-        <div class="card-num">06</div>
-        <div class="card-content">
-          <div class="card-tag">Community · Web · Angular</div>
-          <h3 class="card-title">Gathering Grounds</h3>
-          <p class="card-desc">A registry for intimate gatherings, quiet rituals, and collaborative events. Real-time invites and shared digital memories.</p>
-        </div>
-        <div class="card-arrow">→</div>
-      </div>
-    </div>
+    </article>
+  </div>
+  <div class="view-more-container">
+    <a routerLink="/works" class="view-more-btn">View More</a>
   </div>
 </section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-sym">✦</div><div class="divider-line"></div></div>
 
 <!-- CONTACT -->
 <section class="contact" id="contact">
@@ -214,6 +211,10 @@
   <div class="ft">Made with longing &amp; late nights ✦ 2026</div>
   <div class="ft">Built in Angular + Three.js</div>
 </footer>
+  </ng-container>
+
+  <router-outlet></router-outlet>
+</main>
 
 <!--
   FLOATING SCROLL CARD

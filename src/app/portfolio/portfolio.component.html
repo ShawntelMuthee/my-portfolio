@@ -1,0 +1,63 @@
+<section class="portfolio-header">
+  <div class="s-label">My Works</div>
+  <h2 class="s-title">Selected <em>Works</em></h2>
+  <p class="portfolio-desc">A curated collection of projects across creative development, interactive experiences, and digital craftsmanship. Each project represents a specific challenge and outcome.</p>
+</section>
+
+<section class="portfolio-grid">
+  <div class="portfolio-card" *ngFor="let project of projects" [attr.data-project-id]="project.id" (click)="viewProject(project.id, $event)">
+    <div class="card-inner card-vertical">
+      <div class="card-visual">
+        <div class="card-bg" [class]="project.bgClass"></div>
+        <canvas [id]="project.canvasId" class="card-canvas"></canvas>
+        <div class="card-overlay">
+          <button type="button" class="overlay-btn" (click)="viewProject(project.id, $event)">SEE THE PROJECT ↗</button>
+        </div>
+      </div>
+
+      <div class="card-meta card-meta--below">
+        <h3 class="card-title">{{ project.title }}</h3>
+        <div class="card-tag">{{ project.tag }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div *ngIf="isOverlayOpen" class="overlay-backdrop" (click)="onOverlayClick($event)">
+  <div class="overlay-card-container" [ngClass]="{ expanded: overlayExpanded }" [ngStyle]="overlayStyle" (click)="$event.stopPropagation()">
+    <div class="overlay-card">
+      <div class="overlay-card-media" (wheel)="onOverlayWheel($event)">
+        <div class="slides-wrapper" [style.transform]="'translateY(-' + activeSlide * 100 + '%)'">
+          <div *ngFor="let slide of activeProject?.slides" [ngClass]="['slide', slide]">
+            <div class="slide-card"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="details-panel" [class.visible]="detailsVisible" (click)="$event.stopPropagation()">
+    <div class="details-header">
+      <div class="details-tag">{{ activeProject?.tag }}</div>
+      <h2 class="details-title">{{ activeProject?.title }}</h2>
+      <p class="details-desc">{{ activeProject?.desc }}</p>
+    </div>
+  </aside>
+</div>
+
+<section class="contact" id="contact">
+  <div class="s-label" style="justify-content: center;">Get In Touch</div>
+  <h2 class="contact-heading">Let's build something <em style="font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--rose-pale);">unforgettable</em></h2>
+  <p class="contact-sub">Open to freelance, collaborations, and creative chaos.</p>
+  <div class="contact-links">
+    <a href="#" class="cl">GitHub</a>
+    <a href="#" class="cl">Dribbble</a>
+    <a href="#" class="cl">LinkedIn</a>
+    <a href="mailto:hello@shawntel.dev" class="cl">hello&#64;shawntel.dev</a>
+  </div>
+</section>
+
+<footer>
+  <div class="ft">Made with longing &amp; late nights ✦ 2026</div>
+  <div class="ft">Built in Angular + Three.js</div>
+</footer>
